@@ -1,0 +1,40 @@
+{
+  "name": "zafire-smart-search",
+  "version": "1.0.0",
+  "description": "Framework-agnostic Smart Search Web Component for banking applications",
+  "type": "module",
+  "main": "./dist/zafire-smart-search.umd.js",
+  "module": "./dist/zafire-smart-search.es.js",
+  "exports": {
+    ".": {
+      "import": "./dist/zafire-smart-search.es.js",
+      "require": "./dist/zafire-smart-search.umd.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "tsc --noEmit && vite build --mode lib",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "shadow-dom",
+    "banking",
+    "smart-search",
+    "popover-api",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "happy-dom": "^15.11.7",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

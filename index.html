@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zafire Smart Search — Banking Web Component Demo</title>
+    <style>
+      :root {
+        --page-bg: #f1f5f9;
+        --card-bg: #ffffff;
+        --page-text: #0f172a;
+        --muted-text: #475569;
+        --border-color: #cbd5e1;
+        --accent: #0369a1;
+      }
+      [data-theme="dark"] {
+        --page-bg: #020617;
+        --card-bg: #0f172a;
+        --page-text: #f8fafc;
+        --muted-text: #94a3b8;
+        --border-color: #1e293b;
+        --accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--page-bg);
+        color: var(--page-text);
+        line-height: 1.5;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+      .shell {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 24px;
+      }
+      header p {
+        margin: 4px 0 0;
+        color: var(--muted-text);
+        font-size: 14px;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg);
+        color: var(--page-text);
+        font-weight: 600;
+        font-size: 13.5px;
+        cursor: pointer;
+      }
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 16px;
+        font-size: 13.5px;
+        color: var(--muted-text);
+      }
+      .controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 20px;
+      }
+      @media (max-width: 760px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+      .selected-box {
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px dashed var(--border-color);
+        min-height: 120px;
+      }
+      .selected-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .selected-box h3 { margin: 0 0 4px; font-size: 16px; }
+      .selected-box p { margin: 0; font-size: 13.5px; color: var(--muted-text); }
+      .log-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .log-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 220px;
+        overflow-y: auto;
+        font-size: 12.5px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .log-list li {
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: var(--page-bg);
+        word-break: break-word;
+      }
+      .log-time { color: var(--muted-text); margin-right: 4px; }
+      .log-event { color: var(--accent); margin-right: 6px; }
+      .overflow-test {
+        overflow: hidden;
+        position: relative;
+      }
+      .spacer {
+        height: 45vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted-text);
+        font-size: 13.5px;
+        border: 1px dashed var(--border-color);
+        border-radius: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <h1>Zafire Banking Smart Search</h1>
+          <p>Zero-dependency Web Component · Shadow DOM · Popover API Top Layer · WAI-ARIA Combobox</p>
+        </div>
+        <button id="theme-toggle" class="btn" type="button">Switch to Dark Theme</button>
+      </header>
+
+      <section class="card overflow-test">
+        <zafire-smart-search
+          id="banking-search"
+          placeholder="Search accounts, SWIFT wires, customers (e.g. 'checking', 'stripe', 'priya')..."
+          debounce-ms="120"
+          max-results="8"
+          highlight-matches="true"
+        ></zafire-smart-search>
+
+        <div class="controls">
+          <label><input id="highlight-toggle" type="checkbox" checked /> Highlight matches</label>
+          <label><input id="async-mode-toggle" type="checkbox" /> Async API mode (420ms latency)</label>
+          <label><input id="simulate-error-toggle" type="checkbox" /> Simulate API error</label>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2 style="margin: 0 0 12px; font-size: 16px;">Selected Banking Entity</h2>
+          <div id="selected-detail" class="selected-box">
+            <p style="color: var(--muted-text); margin: 0;">Select any account, transaction, or customer from the dropdown to inspect its payload.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="log-header">
+            <h2 style="margin: 0; font-size: 16px;">CustomEvent Log</h2>
+            <button id="clear-log-btn" class="btn" type="button" style="padding: 5px 10px; font-size: 12px;">Clear</button>
+          </div>
+          <ul id="event-log" class="log-list"></ul>
+        </div>
+      </section>
+
+      <div class="spacer">
+        Scroll down to test automatic upward dropdown flip &amp; overflow: hidden escape ↓
+      </div>
+
+      <section class="card overflow-test">
+        <h2 style="margin: 0 0 12px; font-size: 16px;">Viewport Bottom Flip &amp; Overflow Escape Test</h2>
+        <zafire-smart-search
+          id="bottom-flip-search"
+          placeholder="Focus me near the bottom of the screen to watch the dropdown flip upward..."
+        ></zafire-smart-search>
+      </section>
+    </main>
+
+    <script type="module" src="/src/demo/demo.ts"></script>
+  </body>
+</html>
