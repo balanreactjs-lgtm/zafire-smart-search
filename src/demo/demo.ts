@@ -44,6 +44,7 @@ searchEl.addEventListener('dropdown-toggle', (e) => {
   appendLog('dropdown-toggle', (e as CustomEvent).detail);
 });
 
+
 searchEl.addEventListener('search-error', (e) => {
   const detail = (e as CustomEvent).detail;
   appendLog('search-error', { message: detail.error?.message, query: detail.query });
