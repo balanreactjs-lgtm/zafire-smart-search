@@ -45,7 +45,7 @@ npm run typecheck
 # Build the reusable Web Component library (ES + UMD bundles in dist/)
 npm run build:lib
 
-# Build the static demo application (in dist-demo/)
+# Build the static demo application (in dist-demo/) (IF Build is not working by cross site origin use "npm run preview")
 npm run build
 ```
 
